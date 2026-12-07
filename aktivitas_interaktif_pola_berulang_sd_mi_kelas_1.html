@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aktivitas Interaktif: Pola Berulang (E-Modul Aljabar Kelas I SD/MI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi ceria & ramah anak dengan keterbacaan tinggi */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 45%, #ffedd5 100%);
+      color: #292524;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-ceria {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Animasi lembut saat elemen muncul atau dimainkan */
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-beat {
+      animation: pulseBeat 0.32s ease-in-out;
+      box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.35);
+    }
+
+    .animate-float {
+      animation: floatSoft 2.8s ease-in-out infinite;
+    }
+
+    /* Tombol taktil khas anak SD */
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+    .btn-tactile:active {
+      transform: translateY(3px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header Utama E-Modul -->
+  <header class="w-full bg-amber-500 text-white shadow-md border-b-4 border-amber-700 rounded-b-3xl">
+    <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-center md:text-left">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl sm:text-3xl shadow-inner shrink-0 animate-float">
+          🌿
+        </div>
+        <div>
+          <span class="inline-block bg-amber-700/60 text-amber-50 text-xs font-semibold px-3 py-0.5 rounded-full mb-1">
+            E-Modul Aljabar • Kelas I SD/MI (F. Aktivitas Interaktif)
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight drop-shadow-sm">
+            Petualangan Pola Berulang Ceria!
+          </h1>
+        </div>
+      </div>
+
+      <!-- Tombol Suara Global -->
+      <button
+        id="btnToggleSound"
+        type="button"
+        onclick="toggleGlobalSound()"
+        class="btn-tactile bg-white text-amber-800 hover:bg-amber-50 font-semibold px-4 py-2.5 rounded-2xl shadow border-b-4 border-amber-200 flex items-center gap-2 text-sm sm:text-base"
+        aria-label="Aktifkan atau matikan efek suara"
+      >
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Suara Aktif</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigasi Tab Utama -->
+  <nav class="max-w-6xl w-full mx-auto px-4 pt-5" aria-label="Pilihan Aktivitas">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+      <button
+        id="tab-btn-1"
+        type="button"
+        onclick="switchTab(1)"
+        class="btn-tactile w-full p-4 rounded-2xl font-ceria text-lg sm:text-xl font-bold flex items-center justify-center gap-3 bg-emerald-600 text-white shadow-md border-b-4 border-emerald-800"
+      >
+        <span class="text-2xl">🌱</span>
+        <span>Aktivitas 1: Pola Biji &amp; Daun</span>
+      </button>
+
+      <button
+        id="tab-btn-2"
+        type="button"
+        onclick="switchTab(2)"
+        class="btn-tactile w-full p-4 rounded-2xl font-ceria text-lg sm:text-xl font-bold flex items-center justify-center gap-3 bg-white text-amber-900 hover:bg-amber-50 shadow border-b-4 border-amber-300"
+      >
+        <span class="text-2xl">🥁</span>
+        <span>Aktivitas 2: Pola Bunyi Gamelan Mini</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <!-- ==================== TAB 1: AKTIVITAS 1 ==================== -->
+    <section id="panel-1" class="space-y-6">
+      <!-- Kartu Petunjuk & Bahan -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-emerald-200">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-2 flex-1">
+            <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full text-sm font-bold">
+              <span>🍃</span>
+              <span>Aktivitas 1: Pola dari Biji dan Daun</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-800">
+              Susun Pola Berulang &amp; Ajak Teman Melanjutkan!
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              Pilih 2 atau 3 benda alam/warna, susun polanya di papan susun, lalu klik <strong>"Lanjutkan Pola"</strong> untuk melihat apakah polamu berulang rapi seperti teman yang melanjutkan!
+            </p>
+          </div>
+
+          <!-- Ringkasan Alat & Bahan -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 lg:w-80 shrink-0">
+            <h3 class="font-ceria font-bold text-emerald-900 text-base mb-1.5 flex items-center gap-1.5">
+              <span>🎒</span> Alat &amp; Bahan di Kelas
+            </h3>
+            <ul class="text-xs sm:text-sm text-emerald-950 space-y-1 list-disc list-inside">
+              <li>Biji-bijian, daun kecil, atau kertas warna.</li>
+              <li>Lem, bunga kecil, batu kerikil, atau lembar kerja.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Langkah Kegiatan Ringkas -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 font-medium text-amber-950">
+            <span class="font-bold text-amber-700">1. Pilih Benda:</span> Klik 2–3 jenis benda di bawah.
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 font-medium text-amber-950">
+            <span class="font-bold text-amber-700">2. Susun Pola:</span> Klik benda untuk menaruhnya di papan.
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 font-medium text-amber-950">
+            <span class="font-bold text-amber-700">3. Lanjutkan:</span> Uji apakah pola bisa dilanjutkan teman.
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 font-medium text-amber-950">
+            <span class="font-bold text-amber-700">4. Isi Tabel:</span> Tulis benda &amp; bagian yang berulang.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Benda Interaktif -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-ceria text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+            <span>🧺</span> Pilih Benda untuk Menyusun Pola
+          </h3>
+          <span class="text-xs sm:text-sm bg-amber-100 text-amber-900 font-semibold px-3 py-1 rounded-full">
+            Klik benda untuk menambah ke papan
+          </span>
+        </div>
+
+        <div id="item-palette" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Papan Susun Pola & Uji Lanjutkan oleh Teman -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-300 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-ceria text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+              <span>🧩</span> Papan Susun Polaku
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Susun minimal 2 benda (misalnya: Daun → Biji → Daun → Biji). Klik item di papan untuk menghapusnya.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="pattern-count-badge" class="bg-stone-100 text-stone-700 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-full">
+              0 item terpasang
+            </span>
+          </div>
+        </div>
+
+        <!-- Area Papan Susun -->
+        <div
+          id="pattern-board"
+          class="min-h-[116px] bg-amber-50/80 border-2 border-dashed border-amber-400 rounded-2xl p-4 flex flex-wrap items-center gap-3"
+        >
+          <p id="empty-board-hint" class="text-amber-800/75 text-sm sm:text-base font-medium w-full text-center py-4">
+            Belum ada benda di papan. Yuk pilih biji, daun, bunga, atau kertas warna di atas! 🌱
+          </p>
+        </div>
+
+        <!-- Area Hasil Lanjutan Teman (muncul saat tombol "Lanjutkan Pola" ditekan) -->
+        <div id="continuation-box" class="hidden bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-ceria font-bold text-emerald-900 text-base flex items-center gap-1.5">
+              <span>🤝</span> Lanjutan Pola dari Temanmu:
+            </span>
+            <span id="continuation-status" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+          </div>
+          <div id="continuation-items" class="flex flex-wrap items-center gap-2.5 pt-1"></div>
+          <p id="continuation-message" class="text-sm font-medium text-stone-700 pt-1"></p>
+        </div>
+
+        <!-- Tombol Aksi Papan Pola -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            onclick="continueUserPattern()"
+            class="btn-tactile bg-emerald-600 hover:bg-emerald-700 text-white font-ceria font-bold px-5 py-3 rounded-2xl shadow border-b-4 border-emerald-800 flex items-center gap-2 text-base"
+          >
+            <span>➡️</span>
+            <span>Lanjutkan Pola</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="loadExampleLeafPattern()"
+            class="btn-tactile bg-amber-400 hover:bg-amber-500 text-amber-950 font-ceria font-bold px-4 py-3 rounded-2xl shadow border-b-4 border-amber-600 flex items-center gap-2 text-sm sm:text-base"
+          >
+            <span>✨</span>
+            <span>Contoh Pola</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="undoLastPatternItem()"
+            class="btn-tactile bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold px-4 py-3 rounded-2xl border-b-4 border-stone-400 flex items-center gap-1.5 text-sm sm:text-base"
+          >
+            <span>↩️</span>
+            <span>Hapus Terakhir</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="clearPatternBoard()"
+            class="btn-tactile bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold px-4 py-3 rounded-2xl border-b-4 border-rose-300 flex items-center gap-1.5 text-sm sm:text-base"
+          >
+            <span>🗑️</span>
+            <span>Bersihkan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Catatan Aktivitas 1 + Umpan Balik Otomatis -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-emerald-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-ceria text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+              <span>📝</span> Tabel Catatan Polaku (Aktivitas 1)
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Tuliskan benda yang kamu pakai dan bagian inti yang terus berulang pada polamu.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="autoFillActivity1Table()"
+            class="btn-tactile bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-amber-300"
+          >
+            💡 Bantu Isi dari Papanku
+          </button>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border-2 border-amber-600/40">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-700 text-white font-ceria text-base sm:text-lg">
+                <th class="p-3.5 border-b-2 border-r border-amber-800 w-1/2">Benda yang Kupakai</th>
+                <th class="p-3.5 border-b-2 border-amber-800 w-1/2">Bagian yang Berulang</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-200 text-sm sm:text-base">
+              <tr class="bg-white">
+                <td class="p-2.5 border-r border-amber-200">
+                  <input
+                    id="act1-benda-1"
+                    type="text"
+                    placeholder="Contoh: Daun kecil, Biji jagung"
+                    class="w-full px-3 py-2.5 rounded-xl bg-amber-50/60 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                  />
+                </td>
+                <td class="p-2.5">
+                  <input
+                    id="act1-ulang-1"
+                    type="text"
+                    placeholder="Contoh: Daun kecil - Biji jagung"
+                    class="w-full px-3 py-2.5 rounded-xl bg-amber-50/60 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                  />
+                </td>
+              </tr>
+              <tr class="bg-amber-50/50">
+                <td class="p-2.5 border-r border-amber-200">
+                  <input
+                    id="act1-benda-2"
+                    type="text"
+                    placeholder="Opsional: pola kedua (mis. Bunga, Kertas merah)"
+                    class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                  />
+                </td>
+                <td class="p-2.5">
+                  <input
+                    id="act1-ulang-2"
+                    type="text"
+                    placeholder="Opsional: bagian berulang pola kedua"
+                    class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="checkActivity1Feedback()"
+            class="btn-tactile bg-amber-600 hover:bg-amber-700 text-white font-ceria font-bold px-5 py-3 rounded-2xl shadow border-b-4 border-amber-800 flex items-center gap-2 text-base"
+          >
+            <span>🌟</span>
+            <span>Periksa &amp; Beri Umpan Balik</span>
+          </button>
+        </div>
+
+        <!-- Kotak Umpan Balik Aktivitas 1 -->
+        <div id="feedback-act1" class="hidden rounded-2xl p-4 border-2 text-sm sm:text-base font-medium"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AKTIVITAS 2 ==================== -->
+    <section id="panel-2" class="hidden space-y-6">
+      <!-- Kartu Petunjuk & Alat Gamelan Mini -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-300">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-2 flex-1">
+            <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 px-3.5 py-1 rounded-full text-sm font-bold">
+              <span>🥁</span>
+              <span>Aktivitas 2: Pola Bunyi Gamelan Mini</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-800">
+              Dengarkan, Tirukan, dan Buat Pola Bunyi Iramamu!
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              Mainkan bunyi <strong>Tepuk</strong>, <strong>Ketuk</strong>, <strong>Gamelan</strong>, atau <strong>Botol</strong>. Coba dengarkan contoh pola, susun pola bunyimu sendiri, lalu klik <strong>"Mainkan Polaku"</strong>!
+            </p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 lg:w-80 shrink-0">
+            <h3 class="font-ceria font-bold text-amber-900 text-base mb-1.5 flex items-center gap-1.5">
+              <span>🎶</span> Alat &amp; Bahan Bunyi
+            </h3>
+            <ul class="text-xs sm:text-sm text-amber-950 space-y-1 list-disc list-inside">
+              <li>Meja atau botol plastik kosong (bunyi ketuk).</li>
+              <li>Tangan untuk menepuk &amp; gamelan mini ceria.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Bunyi Sintetis Web Audio API -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-orange-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-ceria text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+            <span>🔊</span> Papan Bunyi Gamelan Mini (Klik untuk Membunyikan &amp; Menambah Pola)
+          </h3>
+          <span class="text-xs sm:text-sm bg-orange-100 text-orange-900 font-semibold px-3 py-1 rounded-full">
+            Suara sintetis Web Audio API
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button
+            id="sound-btn-tepuk"
+            type="button"
+            onclick="triggerSoundAndAdd('tepuk')"
+            class="btn-tactile bg-amber-400 hover:bg-amber-500 text-amber-950 p-4 sm:p-5 rounded-3xl shadow-md border-b-4 border-amber-600 flex flex-col items-center justify-center gap-1.5"
+          >
+            <span class="text-3xl sm:text-4xl">👏</span>
+            <span class="font-ceria text-lg sm:text-xl font-bold">Tepuk</span>
+            <span class="text-xs font-semibold opacity-85">Plak!</span>
+          </button>
+
+          <button
+            id="sound-btn-ketuk"
+            type="button"
+            onclick="triggerSoundAndAdd('ketuk')"
+            class="btn-tactile bg-orange-400 hover:bg-orange-500 text-white p-4 sm:p-5 rounded-3xl shadow-md border-b-4 border-orange-700 flex flex-col items-center justify-center gap-1.5"
+          >
+            <span class="text-3xl sm:text-4xl">🪵</span>
+            <span class="font-ceria text-lg sm:text-xl font-bold">Ketuk</span>
+            <span class="text-xs font-semibold opacity-90">Tok! (Meja/Botol)</span>
+          </button>
+
+          <button
+            id="sound-btn-gamelan"
+            type="button"
+            onclick="triggerSoundAndAdd('gamelan')"
+            class="btn-tactile bg-yellow-400 hover:bg-yellow-500 text-amber-950 p-4 sm:p-5 rounded-3xl shadow-md border-b-4 border-yellow-600 flex flex-col items-center justify-center gap-1.5"
+          >
+            <span class="text-3xl sm:text-4xl">🔔</span>
+            <span class="font-ceria text-lg sm:text-xl font-bold">Gamelan</span>
+            <span class="text-xs font-semibold opacity-85">Ting-nong!</span>
+          </button>
+
+          <button
+            id="sound-btn-botol"
+            type="button"
+            onclick="triggerSoundAndAdd('botol')"
+            class="btn-tactile bg-emerald-400 hover:bg-emerald-500 text-emerald-950 p-4 sm:p-5 rounded-3xl shadow-md border-b-4 border-emerald-700 flex flex-col items-center justify-center gap-1.5"
+          >
+            <span class="text-3xl sm:text-4xl">🫙</span>
+            <span class="font-ceria text-lg sm:text-xl font-bold">Botol</span>
+            <span class="text-xs font-semibold opacity-85">Duk-duk!</span>
+          </button>
+        </div>
+
+        <!-- Contoh Pola & Tantangan Menirukan -->
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h4 class="font-ceria font-bold text-amber-950 text-base flex items-center gap-1.5">
+                <span>🎼</span> Contoh Pola Guru: "Tepuk, Tepuk, Ketuk" (Berulang)
+              </h4>
+              <p class="text-xs sm:text-sm text-amber-900">
+                Dengarkan pola contoh, lalu coba tirukan dan lanjutkan di susunan bunyimu!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="playExampleSoundPattern()"
+                class="btn-tactile bg-amber-600 hover:bg-amber-700 text-white font-ceria font-bold px-4 py-2.5 rounded-xl shadow border-b-4 border-amber-800 text-sm flex items-center gap-1.5"
+              >
+                <span>▶️</span>
+                <span>Putar Contoh</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyExampleToMyPattern()"
+                class="btn-tactile bg-white hover:bg-amber-100 text-amber-900 font-semibold px-4 py-2.5 rounded-xl border-2 border-amber-300 text-sm flex items-center gap-1.5"
+              >
+                <span>📋</span>
+                <span>Tirukan Pola Ini</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Papan Susun Pola Bunyi Milik Siswa -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-300 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-ceria text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+              <span>🎵</span> Susunan Pola Bunyiku
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Klik bunyi di atas untuk menambah urutan bunyi. Klik kartu bunyi di bawah untuk menghapusnya.
+            </p>
+          </div>
+          <span id="sound-count-badge" class="bg-stone-100 text-stone-700 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-full">
+            0 bunyi tersusun
+          </span>
+        </div>
+
+        <div
+          id="sound-board"
+          class="min-h-[112px] bg-orange-50/70 border-2 border-dashed border-orange-300 rounded-2xl p-4 flex flex-wrap items-center gap-3"
+        >
+          <p id="empty-sound-hint" class="text-orange-900/70 text-sm sm:text-base font-medium w-full text-center py-4">
+            Belum ada bunyi. Tekan tombol <strong>Tepuk</strong>, <strong>Ketuk</strong>, <strong>Gamelan</strong>, atau <strong>Botol</strong> di atas! 🥁
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="btn-play-my-pattern"
+            type="button"
+            onclick="playMySoundPattern(false)"
+            class="btn-tactile bg-emerald-600 hover:bg-emerald-700 text-white font-ceria font-bold px-5 py-3 rounded-2xl shadow border-b-4 border-emerald-800 flex items-center gap-2 text-base"
+          >
+            <span>▶️</span>
+            <span>Mainkan Polaku</span>
+          </button>
+
+          <button
+            id="btn-continue-my-pattern"
+            type="button"
+            onclick="playMySoundPattern(true)"
+            class="btn-tactile bg-amber-500 hover:bg-amber-600 text-white font-ceria font-bold px-5 py-3 rounded-2xl shadow border-b-4 border-amber-700 flex items-center gap-2 text-base"
+          >
+            <span>🔁</span>
+            <span>Lanjutkan &amp; Mainkan</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="undoLastSoundItem()"
+            class="btn-tactile bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold px-4 py-3 rounded-2xl border-b-4 border-stone-400 flex items-center gap-1.5 text-sm sm:text-base"
+          >
+            <span>↩️</span>
+            <span>Hapus Terakhir</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="clearSoundBoard()"
+            class="btn-tactile bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold px-4 py-3 rounded-2xl border-b-4 border-rose-300 flex items-center gap-1.5 text-sm sm:text-base"
+          >
+            <span>🗑️</span>
+            <span>Bersihkan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Catatan Aktivitas 2 + Umpan Balik Otomatis -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-300 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-ceria text-lg sm:text-xl font-bold text-stone-800 flex items-center gap-2">
+              <span>📝</span> Tabel Pola Bunyiku (Aktivitas 2)
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Tuliskan pola bunyi yang kamu buat dan bagian bunyi yang terus berulang.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="autoFillActivity2Table()"
+            class="btn-tactile bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-amber-300"
+          >
+            💡 Bantu Isi dari Bunyiku
+          </button>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border-2 border-amber-600/40">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-700 text-white font-ceria text-base sm:text-lg">
+                <th class="p-3.5 border-b-2 border-r border-amber-800 w-1/2">Pola Bunyiku</th>
+                <th class="p-3.5 border-b-2 border-amber-800 w-1/2">Bagian yang Berulang</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-200 text-sm sm:text-base">
+              <tr class="bg-white">
+                <td class="p-2.5 border-r border-amber-200">
+                  <input
+                    id="act2-bunyi-1"
+                    type="text"
+                    placeholder="Contoh: tepuk, tepuk, ketuk, tepuk, tepuk, ketuk"
+                    class="w-full px-3 py-2.5 rounded-xl bg-amber-50/60 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+                  />
+                </td>
+                <td class="p-2.5">
+                  <input
+                    id="act2-ulang-1"
+                    type="text"
+                    placeholder="Contoh: tepuk, tepuk, ketuk"
+                    class="w-full px-3 py-2.5 rounded-xl bg-amber-50/60 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+                  />
+                </td>
+              </tr>
+              <tr class="bg-amber-50/50">
+                <td class="p-2.5 border-r border-amber-200">
+                  <input
+                    id="act2-bunyi-2"
+                    type="text"
+                    placeholder="Opsional: pola bunyi kedua buatanmu"
+                    class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+                  />
+                </td>
+                <td class="p-2.5">
+                  <input
+                    id="act2-ulang-2"
+                    type="text"
+                    placeholder="Opsional: bagian bunyi yang berulang"
+                    class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="checkActivity2Feedback()"
+            class="btn-tactile bg-amber-600 hover:bg-amber-700 text-white font-ceria font-bold px-5 py-3 rounded-2xl shadow border-b-4 border-amber-800 flex items-center gap-2 text-base"
+          >
+            <span>🌟</span>
+            <span>Periksa &amp; Beri Umpan Balik</span>
+          </button>
+        </div>
+
+        <!-- Kotak Umpan Balik Aktivitas 2 -->
+        <div id="feedback-act2" class="hidden rounded-2xl p-4 border-2 text-sm sm:text-base font-medium"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Edukatif -->
+  <footer class="max-w-6xl w-full mx-auto px-4 pb-6 pt-2">
+    <div class="bg-amber-100/80 border border-amber-300 rounded-2xl px-4 py-3 text-center text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>📚 <strong>E-Modul Aljabar Kelas I SD/MI</strong> • Mengenal &amp; Membuat Pola Berulang</span>
+      <span>💡 Latihan Formatif tersedia di file terpisah (<em>latihan-formatif.html</em>).</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * DATA BENDA & BUNYI INTERAKTIF
+     * =========================================================================
+     */
+    const NATURE_ITEMS = [
+      { id: 'daun', name: 'Daun Kecil', emoji: '🍃', bg: 'bg-emerald-100', border: 'border-emerald-300', text: 'text-emerald-900' },
+      { id: 'biji', name: 'Biji Jagung', emoji: '🌽', bg: 'bg-yellow-100', border: 'border-yellow-300', text: 'text-yellow-900' },
+      { id: 'kacang', name: 'Biji Kacang', emoji: '🫘', bg: 'bg-amber-100', border: 'border-amber-300', text: 'text-amber-900' },
+      { id: 'bunga', name: 'Bunga Kecil', emoji: '🌼', bg: 'bg-pink-100', border: 'border-pink-300', text: 'text-pink-900' },
+      { id: 'kertas-merah', name: 'Kertas Merah', emoji: '🟥', bg: 'bg-red-100', border: 'border-red-300', text: 'text-red-900' },
+      { id: 'kertas-biru', name: 'Kertas Biru', emoji: '🟦', bg: 'bg-sky-100', border: 'border-sky-300', text: 'text-sky-900' }
+    ];
+
+    const SOUND_ITEMS = {
+      tepuk: { id: 'tepuk', label: 'Tepuk', emoji: '👏', chipClass: 'bg-amber-200 text-amber-950 border-amber-400' },
+      ketuk: { id: 'ketuk', label: 'Ketuk', emoji: '🪵', chipClass: 'bg-orange-200 text-orange-950 border-orange-400' },
+      gamelan: { id: 'gamelan', label: 'Gamelan', emoji: '🔔', chipClass: 'bg-yellow-200 text-yellow-950 border-yellow-400' },
+      botol: { id: 'botol', label: 'Botol', emoji: '🫙', chipClass: 'bg-emerald-200 text-emerald-950 border-emerald-400' }
+    };
+
+    const EXAMPLE_SOUND_PATTERN = ['tepuk', 'tepuk', 'ketuk', 'tepuk', 'tepuk', 'ketuk'];
+
+    // State aplikasi
+    let soundEnabled = true;
+    let audioCtx = null;
+    let userPattern = [];     // Array objek benda pada Aktivitas 1
+    let userSoundSeq = [];    // Array id bunyi pada Aktivitas 2
+    let sequenceTimers = [];  // Menyimpan timer pemutaran bunyi agar bisa direset bersih
+
+    /**
+     * =========================================================================
+     * WEB AUDIO API SYNTHESIZER (TANPA FILE EKSTERNAL)
+     * =========================================================================
+     */
+    function getAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (err) {
+        console.warn('Web Audio API tidak tersedia:', err);
+        return null;
+      }
+    }
+
+    function toggleGlobalSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+      if (soundEnabled) {
+        playTone('gamelan');
+      }
+    }
+
+    function animateSoundButton(soundId) {
+      const btn = document.getElementById(`sound-btn-${soundId}`);
+      if (!btn) return;
+      btn.classList.remove('animate-beat');
+      void btn.offsetWidth; // trigger reflow
+      btn.classList.add('animate-beat');
+      setTimeout(() => btn.classList.remove('animate-beat'), 340);
+    }
+
+    /**
+     * Menghasilkan efek suara sintetis ramah anak untuk Tepuk, Ketuk, Gamelan, dan Botol
+     */
+    function playTone(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      try {
+        if (type === 'tepuk') {
+          // Efek tepuk tangan: gabungan noise pendek + frekuensi tengah cerah
+          const bufferSize = Math.floor(ctx.sampleRate * 0.11);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const bandpass = ctx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.setValueAtTime(1450, now);
+          bandpass.Q.setValueAtTime(1.2, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.75, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+
+          noise.connect(bandpass);
+          bandpass.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        } else if (type === 'ketuk') {
+          // Efek ketuk meja/kayu: pitch turun cepat dengan nada hangat
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(115, now + 0.14);
+
+          gain.gain.setValueAtTime(0.6, now);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + 0.15);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (type === 'gamelan') {
+          // Efek gamelan mini/metalofon: nada pentatonik ceria dengan sedikit overtone
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(523.25, now); // C5
+          osc2.frequency.setValueAtTime(1046.5, now); // C6 harmonik
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.35, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.56);
+          osc2.stop(now + 0.56);
+        } else if (type === 'botol') {
+          // Efek ketuk botol plastik kosong: resonansi rongga rendah-menengah
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
+          osc.frequency.exponentialRampToValueAtTime(175, now + 0.18);
+
+          gain.gain.setValueAtTime(0.55, now);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + 0.19);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        }
+      } catch (e) {
+        console.warn('Gagal memainkan nada:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * NAVIGASI TAB
+     * =========================================================================
+     */
+    function switchTab(tabNumber) {
+      stopAllScheduledSounds();
+
+      const panel1 = document.getElementById('panel-1');
+      const panel2 = document.getElementById('panel-2');
+      const btn1 = document.getElementById('tab-btn-1');
+      const btn2 = document.getElementById('tab-btn-2');
+
+      if (tabNumber === 1) {
+        panel1.classList.remove('hidden');
+        panel2.classList.add('hidden');
+
+        btn1.className = 'btn-tactile w-full p-4 rounded-2xl font-ceria text-lg sm:text-xl font-bold flex items-center justify-center gap-3 bg-emerald-600 text-white shadow-md border-b-4 border-emerald-800';
+        btn2.className = 'btn-tactile w-full p-4 rounded-2xl font-ceria text-lg sm:text-xl font-bold flex items-center justify-center gap-3 bg-white text-amber-900 hover:bg-amber-50 shadow border-b-4 border-amber-300';
+      } else {
+        panel1.classList.add('hidden');
+        panel2.classList.remove('hidden');
+
+        btn2.className = 'btn-tactile w-full p-4 rounded-2xl font-ceria text-lg sm:text-xl font-bold flex items-center justify-center gap-3 bg-amber-600 text-white shadow-md border-b-4 border-amber-800';
+        btn1.className = 'btn-tactile w-full p-4 rounded-2xl font-ceria text-lg sm:text-xl font-bold flex items-center justify-center gap-3 bg-white text-emerald-900 hover:bg-emerald-50 shadow border-b-4 border-emerald-300';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * AKTIVITAS 1: POLA DARI BIJI DAN DAUN
+     * =========================================================================
+     */
+    function renderPalette() {
+      const paletteEl = document.getElementById('item-palette');
+      paletteEl.innerHTML = '';
+
+      NATURE_ITEMS.forEach((item) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => addPatternItem(item);
+        card.className = `btn-tactile ${item.bg} ${item.border} ${item.text} border-2 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1 shadow-sm hover:shadow-md`;
+        card.innerHTML = `
+          <span class="text-3xl sm:text-4xl leading-none">${item.emoji}</span>
+          <span class="font-ceria font-bold text-sm sm:text-base mt-1">${item.name}</span>
+          <span class="text-[11px] font-semibold opacity-75">+ Tambah</span>
+        `;
+        paletteEl.appendChild(card);
+      });
+    }
+
+    function addPatternItem(item) {
+      playTone('ketuk');
+      userPattern.push({ ...item });
+      document.getElementById('continuation-box').classList.add('hidden');
+      renderPatternBoard();
+    }
+
+    function removePatternItemAt(index) {
+      playTone('ketuk');
+      userPattern.splice(index, 1);
+      document.getElementById('continuation-box').classList.add('hidden');
+      renderPatternBoard();
+    }
+
+    function undoLastPatternItem() {
+      if (userPattern.length === 0) return;
+      playTone('ketuk');
+      userPattern.pop();
+      document.getElementById('continuation-box').classList.add('hidden');
+      renderPatternBoard();
+    }
+
+    function clearPatternBoard() {
+      userPattern = [];
+      document.getElementById('continuation-box').classList.add('hidden');
+      renderPatternBoard();
+    }
+
+    function loadExampleLeafPattern() {
+      const daun = NATURE_ITEMS.find((i) => i.id === 'daun');
+      const biji = NATURE_ITEMS.find((i) => i.id === 'biji');
+      const bunga = NATURE_ITEMS.find((i) => i.id === 'bunga');
+      userPattern = [
+        { ...daun }, { ...biji }, { ...bunga },
+        { ...daun }, { ...biji }, { ...bunga }
+      ];
+      playTone('gamelan');
+      renderPatternBoard();
+      continueUserPattern();
+    }
+
+    function renderPatternBoard() {
+      const boardEl = document.getElementById('pattern-board');
+      const badgeEl = document.getElementById('pattern-count-badge');
+      badgeEl.textContent = `${userPattern.length} item terpasang`;
+
+      boardEl.innerHTML = '';
+
+      if (userPattern.length === 0) {
+        boardEl.innerHTML = `
+          <p class="text-amber-800/75 text-sm sm:text-base font-medium w-full text-center py-4">
+            Belum ada benda di papan. Yuk pilih biji, daun, bunga, atau kertas warna di atas! 🌱
+          </p>
+        `;
+        return;
+      }
+
+      userPattern.forEach((item, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.title = `Klik untuk menghapus ${item.name}`;
+        chip.onclick = () => removePatternItemAt(idx);
+        chip.className = `animate-pop ${item.bg} ${item.border} ${item.text} border-2 rounded-2xl px-3.5 py-2.5 flex items-center gap-2 shadow-sm hover:bg-rose-100 hover:border-rose-300 transition`;
+        chip.innerHTML = `
+          <span class="text-2xl sm:text-3xl">${item.emoji}</span>
+          <div class="text-left">
+            <div class="font-bold text-xs sm:text-sm leading-tight">${item.name}</div>
+            <div class="text-[10px] opacity-65">Urutan ke-${idx + 1} (klik hapus)</div>
+          </div>
+        `;
+        boardEl.appendChild(chip);
+      });
+    }
+
+    /**
+     * Mendeteksi blok inti berulang terpendek (unit berulang) dari urutan ID item
+     */
+    function detectRepeatingUnit(idArray) {
+      const n = idArray.length;
+      if (n < 2) return null;
+
+      // Cek panjang unit dari 1 hingga floor(n / 2)
+      for (let unitLen = 1; unitLen <= Math.floor(n / 2); unitLen++) {
+        const candidate = idArray.slice(0, unitLen);
+        let matchesAll = true;
+
+        for (let i = 0; i < n; i++) {
+          if (idArray[i] !== candidate[i % unitLen]) {
+            matchesAll = false;
+            break;
+          }
+        }
+
+        // Pastikan ada minimal 2 item berbeda atau minimal 2 kali pengulangan yang jelas
+        if (matchesAll) {
+          const uniqueInUnit = new Set(candidate).size;
+          if (n >= unitLen * 2 && uniqueInUnit >= 2) {
+            return candidate;
+          }
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Fitur "Lanjutkan Pola": mensimulasikan teman melanjutkan pola siswa
+     */
+    function continueUserPattern() {
+      const boxEl = document.getElementById('continuation-box');
+      const itemsEl = document.getElementById('continuation-items');
+      const statusEl = document.getElementById('continuation-status');
+      const msgEl = document.getElementById('continuation-message');
+
+      boxEl.classList.remove('hidden');
+      itemsEl.innerHTML = '';
+
+      if (userPattern.length < 2) {
+        statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-200 text-amber-900';
+        statusEl.textContent = 'Perlu Minimal 2 Benda';
+        msgEl.textContent = 'Pasang dulu minimal 2 benda di papan susun agar temanmu bisa menebak polanya!';
+        return;
+      }
+
+      const ids = userPattern.map((x) => x.id);
+      const unitIds = detectRepeatingUnit(ids);
+
+      if (unitIds) {
+        // Pola berulang terdeteksi dengan jelas! Teman melanjutkan 1 siklus unit penuh
+        playTone('gamelan');
+        statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-200 text-emerald-900';
+        statusEl.textContent = 'Hebat! Pola Berulang Jelas';
+
+        unitIds.forEach((uid) => {
+          const itemObj = NATURE_ITEMS.find((x) => x.id === uid);
+          const badge = document.createElement('div');
+          badge.className = `animate-pop ${itemObj.bg} ${itemObj.border} ${itemObj.text} border-2 rounded-2xl px-3 py-2 flex items-center gap-1.5 shadow-sm`;
+          badge.innerHTML = `<span class="text-2xl">${itemObj.emoji}</span><span class="font-bold text-xs sm:text-sm">${itemObj.name}</span>`;
+          itemsEl.appendChild(badge);
+        });
+
+        const unitNames = unitIds.map((uid) => NATURE_ITEMS.find((x) => x.id === uid).name).join(' → ');
+        msgEl.textContent = `Temanmu mudah melanjutkan polamu! Bagian yang berulang adalah: "${unitNames}".`;
+      } else {
+        // Jika belum berulang penuh, teman menebak berdasarkan bagian awal yang berbeda
+        playTone('ketuk');
+        statusEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-200 text-amber-950';
+        statusEl.textContent = 'Coba Perkuat Pengulangannya';
+
+        // Ambil 2 item awal sebagai tebakan lanjutan teman
+        const guessCount = Math.min(2, userPattern.length);
+        for (let i = 0; i < guessCount; i++) {
+          const itemObj = userPattern[i];
+          const badge = document.createElement('div');
+          badge.className = `animate-pop bg-white border-2 border-dashed border-amber-400 text-stone-800 rounded-2xl px-3 py-2 flex items-center gap-1.5`;
+          badge.innerHTML = `<span class="text-2xl">${itemObj.emoji}</span><span class="font-bold text-xs sm:text-sm">${itemObj.name}?</span>`;
+          itemsEl.appendChild(badge);
+        }
+
+        msgEl.textContent = 'Temanmu mencoba menebak kelanjutannya. Ulangi lagi urutan bendamu (misal: A - B - A - B) supaya polanya makin jelas!';
+      }
+    }
+
+    function autoFillActivity1Table() {
+      if (userPattern.length === 0) {
+        const box = document.getElementById('feedback-act1');
+        box.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-amber-50 border-amber-300 text-amber-950';
+        box.textContent = 'Susun dulu polamu di Papan Susun Polaku ya, lalu klik tombol ini!';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      const uniqueNames = [...new Set(userPattern.map((x) => x.name))];
+      const unitIds = detectRepeatingUnit(userPattern.map((x) => x.id));
+      const repeatText = unitIds
+        ? unitIds.map((uid) => NATURE_ITEMS.find((x) => x.id === uid).name).join(', ')
+        : userPattern.slice(0, Math.min(2, userPattern.length)).map((x) => x.name).join(', ');
+
+      document.getElementById('act1-benda-1').value = uniqueNames.join(', ');
+      document.getElementById('act1-ulang-1').value = repeatText;
+      playTone('ketuk');
+    }
+
+    function checkActivity1Feedback() {
+      const benda1 = document.getElementById('act1-benda-1').value.trim();
+      const ulang1 = document.getElementById('act1-ulang-1').value.trim();
+      const feedbackEl = document.getElementById('feedback-act1');
+      feedbackEl.classList.remove('hidden');
+
+      if (!benda1 || !ulang1) {
+        feedbackEl.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-amber-50 border-amber-300 text-amber-950';
+        feedbackEl.innerHTML = '🌱 <strong>Yuk dilengkapi!</strong> Isi dulu kolom <em>"Benda yang Kupakai"</em> dan <em>"Bagian yang Berulang"</em> pada baris pertama.';
+        return;
+      }
+
+      const boardIds = userPattern.map((x) => x.id);
+      const hasRepeatingBoard = Boolean(detectRepeatingUnit(boardIds));
+
+      if (hasRepeatingBoard) {
+        playTone('gamelan');
+        feedbackEl.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-emerald-50 border-emerald-400 text-emerald-950';
+        feedbackEl.innerHTML = `
+          🎉 <strong>Luar Biasa! Umpan Balik Tercapai:</strong> Kamu sudah menuliskan benda (<em>${escapeHtml(benda1)}</em>) dan bagian yang berulang (<em>${escapeHtml(ulang1)}</em>), serta polamu berulang dengan rapi sehingga mudah dilanjutkan teman!
+        `;
+      } else {
+        playTone('ketuk');
+        feedbackEl.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-sky-50 border-sky-300 text-sky-950';
+        feedbackEl.innerHTML = `
+          👍 <strong>Bagus sekali sudah menulis catatan!</strong> Kamu menulis benda <em>${escapeHtml(benda1)}</em> dan bagian berulang <em>${escapeHtml(ulang1)}</em>. Pastikan di papan susun polamu juga diulang minimal dua kali agar teman mudah melanjutkannya ya!
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * AKTIVITAS 2: POLA BUNYI GAMELAN MINI
+     * =========================================================================
+     */
+    function stopAllScheduledSounds() {
+      sequenceTimers.forEach((id) => clearTimeout(id));
+      sequenceTimers = [];
+    }
+
+    function triggerSoundAndAdd(soundId) {
+      const info = SOUND_ITEMS[soundId];
+      if (!info) return;
+
+      playTone(soundId);
+      animateSoundButton(soundId);
+
+      userSoundSeq.push(soundId);
+      renderSoundBoard();
+    }
+
+    function removeSoundItemAt(index) {
+      playTone('ketuk');
+      userSoundSeq.splice(index, 1);
+      renderSoundBoard();
+    }
+
+    function undoLastSoundItem() {
+      if (userSoundSeq.length === 0) return;
+      playTone('ketuk');
+      userSoundSeq.pop();
+      renderSoundBoard();
+    }
+
+    function clearSoundBoard() {
+      stopAllScheduledSounds();
+      userSoundSeq = [];
+      renderSoundBoard();
+    }
+
+    function renderSoundBoard(activeIndex = -1) {
+      const boardEl = document.getElementById('sound-board');
+      const badgeEl = document.getElementById('sound-count-badge');
+      badgeEl.textContent = `${userSoundSeq.length} bunyi tersusun`;
+
+      boardEl.innerHTML = '';
+
+      if (userSoundSeq.length === 0) {
+        boardEl.innerHTML = `
+          <p class="text-orange-900/70 text-sm sm:text-base font-medium w-full text-center py-4">
+            Belum ada bunyi. Tekan tombol <strong>Tepuk</strong>, <strong>Ketuk</strong>, <strong>Gamelan</strong>, atau <strong>Botol</strong> di atas! 🥁
+          </p>
+        `;
+        return;
+      }
+
+      userSoundSeq.forEach((sid, idx) => {
+        const info = SOUND_ITEMS[sid];
+        const isPlayingNow = idx === activeIndex;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.title = `Klik untuk menghapus bunyi ${info.label}`;
+        chip.onclick = () => removeSoundItemAt(idx);
+        chip.className = `animate-pop ${info.chipClass} border-2 rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow-sm transition ${
+          isPlayingNow ? 'ring-4 ring-emerald-500 scale-110' : 'hover:bg-rose-100 hover:border-rose-300'
+        }`;
+        chip.innerHTML = `
+          <span class="text-2xl">${info.emoji}</span>
+          <div class="text-left">
+            <div class="font-ceria font-bold text-sm leading-tight">${info.label}</div>
+            <div class="text-[10px] opacity-70">#${idx + 1}</div>
+          </div>
+        `;
+        boardEl.appendChild(chip);
+      });
+    }
+
+    function playExampleSoundPattern() {
+      stopAllScheduledSounds();
+      const stepMs = 440;
+
+      EXAMPLE_SOUND_PATTERN.forEach((sid, idx) => {
+        const timer = setTimeout(() => {
+          playTone(sid);
+          animateSoundButton(sid);
+        }, idx * stepMs);
+        sequenceTimers.push(timer);
+      });
+    }
+
+    function copyExampleToMyPattern() {
+      stopAllScheduledSounds();
+      userSoundSeq = [...EXAMPLE_SOUND_PATTERN];
+      renderSoundBoard();
+      playMySoundPattern(false);
+    }
+
+    function playMySoundPattern(withContinuation) {
+      if (userSoundSeq.length === 0) {
+        const fb = document.getElementById('feedback-act2');
+        fb.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-amber-50 border-amber-300 text-amber-950';
+        fb.textContent = '🎵 Susun dulu bunyi di papan bunyi ya, lalu tekan "Mainkan Polaku"!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      stopAllScheduledSounds();
+      let seqToPlay = [...userSoundSeq];
+
+      if (withContinuation) {
+        const unit = detectRepeatingUnit(userSoundSeq);
+        const extension = unit ? unit : userSoundSeq.slice(0, Math.min(3, userSoundSeq.length));
+        seqToPlay = [...userSoundSeq, ...extension];
+      }
+
+      const stepMs = 450;
+      seqToPlay.forEach((sid, idx) => {
+        const timer = setTimeout(() => {
+          playTone(sid);
+          animateSoundButton(sid);
+          if (idx < userSoundSeq.length) {
+            renderSoundBoard(idx);
+          } else {
+            renderSoundBoard(-1);
+          }
+        }, idx * stepMs);
+        sequenceTimers.push(timer);
+      });
+
+      const endTimer = setTimeout(() => {
+        renderSoundBoard(-1);
+      }, seqToPlay.length * stepMs + 150);
+      sequenceTimers.push(endTimer);
+    }
+
+    function autoFillActivity2Table() {
+      if (userSoundSeq.length === 0) {
+        const fb = document.getElementById('feedback-act2');
+        fb.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-amber-50 border-amber-300 text-amber-950';
+        fb.textContent = 'Buat dulu pola bunyimu di atas ya, lalu klik tombol ini!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const fullText = userSoundSeq.map((sid) => SOUND_ITEMS[sid].label.toLowerCase()).join(', ');
+      const unit = detectRepeatingUnit(userSoundSeq);
+      const repeatText = unit
+        ? unit.map((sid) => SOUND_ITEMS[sid].label.toLowerCase()).join(', ')
+        : userSoundSeq.slice(0, Math.min(2, userSoundSeq.length)).map((sid) => SOUND_ITEMS[sid].label.toLowerCase()).join(', ');
+
+      document.getElementById('act2-bunyi-1').value = fullText;
+      document.getElementById('act2-ulang-1').value = repeatText;
+      playTone('ketuk');
+    }
+
+    function checkActivity2Feedback() {
+      const bunyi1 = document.getElementById('act2-bunyi-1').value.trim();
+      const ulang1 = document.getElementById('act2-ulang-1').value.trim();
+      const fb = document.getElementById('feedback-act2');
+      fb.classList.remove('hidden');
+
+      if (!bunyi1 || !ulang1) {
+        fb.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-amber-50 border-amber-300 text-amber-950';
+        fb.innerHTML = '🥁 <strong>Yuk dilengkapi!</strong> Isi dulu kolom <em>"Pola Bunyiku"</em> dan <em>"Bagian yang Berulang"</em>.';
+        return;
+      }
+
+      const hasRepeatingSound = Boolean(detectRepeatingUnit(userSoundSeq));
+
+      if (hasRepeatingSound) {
+        playTone('gamelan');
+        fb.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-emerald-50 border-emerald-400 text-emerald-950';
+        fb.innerHTML = `
+          🎶 <strong>Hebat Sekali! Umpan Balik Tercapai:</strong> Kamu berhasil membuat pola bunyi berulang (<em>${escapeHtml(bunyi1)}</em>) dan mengenali bagian yang berulang (<em>${escapeHtml(ulang1)}</em>)!
+        `;
+      } else {
+        playTone('ketuk');
+        fb.className = 'rounded-2xl p-4 border-2 text-sm sm:text-base font-medium bg-sky-50 border-sky-300 text-sky-950';
+        fb.innerHTML = `
+          👏 <strong>Kerja bagus!</strong> Catatanmu sudah terisi (<em>${escapeHtml(bunyi1)}</em>). Coba ulangi lagi rangkaian bunyimu di papan bunyi agar polanya makin terdengar berulang seperti gamelan mini!
+        `;
+      }
+    }
+
+    // Utilitas keamanan teks HTML
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Inisialisasi awal saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPalette();
+      renderPatternBoard();
+      renderSoundBoard();
+    });
+  </script>
+</body>
+</html>
